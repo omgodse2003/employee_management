@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Organization — EMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            background: #0f172a;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(140deg, #7c3aed 0%, #4f46e5 50%, #3b82f6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            top: -120px; left: -120px;
+        }
+
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            bottom: -60px; right: -60px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 52px; height: 52px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .left-content { z-index: 1; text-align: center; }
+
+        .left-content h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .left-content h1 span {
+            display: block;
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.6);
+            margin-top: 6px;
+        }
+
+        .left-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14.5px;
+            line-height: 1.7;
+            max-width: 360px;
+            margin: 0 auto 40px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 0;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 52px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .step-num {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .step-text strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .step-text span {
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ── RIGHT PANEL ── */
+        .right-panel {
+            width: 520px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px;
+            overflow-y: auto;
+        }
+
+        .form-header { margin-bottom: 30px; }
+
+        .form-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            font-size: 13.5px;
+            color: #64748b;
+        }
+
+        /* Flash */
+        .flash {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .flash-success { background: #dcfce7; color: #166534; }
+        .flash-error   { background: #fee2e2; color: #991b1b; }
+
+        /* Section Labels */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 22px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .input-wrap { position: relative; }
+
+        .input-wrap i.input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 11px 13px 11px 38px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+            background: #f9fafb;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #7c3aed;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .toggle-pw:hover { color: #7c3aed; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+        }
+
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled {
+            background: #c4b5fd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 13.5px;
+            color: #64748b;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #7c3aed;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover { text-decoration: underline; }
+
+        .spinner {
+            width: 17px; height: 17px;
+            border: 2.5px solid rgba(255,255,255,0.35);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 960px) {
+            .left-panel { display: none; }
+            .right-panel { width: 100%; padding: 36px 24px; }
+        }
+
+        @media (max-width: 400px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-id-badge"></i></div>
+            <span class="brand-name">EMS Portal</span>
+        </div>
+
+        <div class="left-content">
+            <h1>
+                Get started today
+                <span>Set up in minutes</span>
+            </h1>
+            <p>Register your organization and start managing employees, leaves, and team performance from day one.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">
+                        <strong>Register Organization</strong>
+                        <span>Create your company workspace</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">
+                        <strong>Add Managers & Employees</strong>
+                        <span>Build your team hierarchy</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">
+                        <strong>Configure Leave Policies</strong>
+                        <span>Set leave types and rules</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">
+                        <strong>Start Managing</strong>
+                        <span>Full system ready to go</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL (FORM) -->
+    <div class="right-panel">
+        <div class="form-header">
+            <h2>Register Organization 🏢</h2>
+            <p>Create your company workspace and admin account</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        <i class="fas {% if category == 'success' %}fa-circle-check{% else %}fa-circle-xmark{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="registerForm">
+
+            <div class="section-label">Organization Details</div>
+
+            <div class="form-group">
+                <label for="organizationName">Organization Name <span style="color:#ef4444">*</span></label>
+                <div class="input-wrap">
+                    <i class="fas fa-building input-icon"></i>
+                    <input type="text" id="organizationName" name="organizationName"
+                           placeholder="e.g. Acme Pvt Ltd" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="section-label">Admin Account</div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="adminName">Admin Name <span style="color:#ef4444">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="adminName" name="adminName"
+                               placeholder="Full name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="9999999999">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Admin Email <span style="color:#ef4444">*</span></label>
+                <div class="input-wrap">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email"
+                           placeholder="admin@company.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="password">Password <span style="color:#ef4444">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="password" name="password"
+                               placeholder="Min. 6 characters" required>
+                        <button type="button" class="toggle-pw" id="togglePw">
+                            <i class="fas fa-eye" id="pwIcon"></i>
+                        </button>
+                    </div>
+                    <div class="hint">At least 6 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password <span style="color:#ef4444">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="confirm_password" name="confirm_password"
+                               placeholder="Repeat password" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client-side error -->
+            <div id="clientError" style="display:none; color:#991b1b; background:#fee2e2; padding:10px 14px; border-radius:8px; font-size:13px; margin-bottom:8px;"></div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-rocket"></i>
+                Create Organization
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Sign in here</a>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle
+        document.getElementById('togglePw').addEventListener('click', function () {
+            const pw = document.getElementById('password');
+            const icon = document.getElementById('pwIcon');
+            pw.type = pw.type === 'password' ? 'text' : 'password';
+            icon.className = pw.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+        });
+
+        // Form validation
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            const password = document.getElementById('password').value;
+            const confirm  = document.getElementById('confirm_password').value;
+            const errorDiv = document.getElementById('clientError');
+
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+
+            if (password.length < 6) {
+                e.preventDefault();
+                errorDiv.textContent = 'Password must be at least 6 characters.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirm) {
+                e.preventDefault();
+                errorDiv.textContent = 'Passwords do not match.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Loading state
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Creating...';
+        });
+    </script>
+</body>
+</html>
